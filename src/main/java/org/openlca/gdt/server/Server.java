@@ -37,11 +37,13 @@ public class Server {
 		app.get("/data/{type-path}/{id}", data::get);
 		app.get("/data/{type-path}/{id}/info", data::getDescriptor);
 		app.get("/data/{type-path}/{id}/parameters", data::getParameters);
+		app.get("/data/{type-path}/{id}/usage", data::getUsage);
 
 		// put & delete data
 		if (!config.isReadonly()) {
 			app.put("/data/{type-path}", data::put);
 			app.post("/data/create-system", data::createSystem);
+			app.post("/data/put-source-file", data::putSourceFile);
 			app.delete("/data/{type-path}/{id}", data::delete);
 		}
 
