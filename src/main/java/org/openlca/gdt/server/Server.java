@@ -17,10 +17,8 @@ public class Server {
 		var results = new ResultService(config);
 
 		var app = Javalin.create(c -> {
-			if (config.staticDir() != null) {
-				c.staticFiles.add(
-					config.staticDir().getAbsolutePath(), Location.EXTERNAL);
-			}
+			config.staticDir().ifPresent(dir -> c.staticFiles.add(
+				dir.getAbsolutePath(), Location.EXTERNAL));
 			c.bundledPlugins.enableCors(cors -> cors.addRule(it -> it.anyHost()));
 			c.jetty.modifyHttpConfiguration(httpConfig -> {
 				httpConfig.setRequestHeaderSize(16384);
@@ -80,6 +78,7 @@ public class Server {
 		app.get("/result/{id}/total-interventions-of/{tech-flow}", results::getTotalInterventionsOf);
 		app.get("/result/{id}/total-intervention-of/{envi-flow}/{tech-flow}", results::getTotalInterventionOf);
 		app.post("/result/{id}/upstream-interventions-of/{envi-flow}", results::getUpstreamInterventionsOf);
+		app.get("/result/{id}/grouped-flow-results-of/{envi-flow}", results::getGroupedFlowResultsOf);
 		// endregion
 
 		// region: impact results
@@ -99,6 +98,7 @@ public class Server {
 		app.get("/result/{id}/flow-impacts-of/{impact-category}", results::getFlowImpactsOf);
 		app.get("/result/{id}/flow-impact-of/{impact-category}/{envi-flow}", results::getFlowImpactOf);
 		app.post("/result/{id}/upstream-impacts-of/{impact-category}", results::getUpstreamImpactsOf);
+		app.get("/result/{id}/grouped-impact-results-of/{impact-category}", results::getGroupedImpactResultsOf);
 		// endregion
 
 		// region: cost results
@@ -109,6 +109,13 @@ public class Server {
 		app.get("/result/{id}/cost-intensities-of/{tech-flow}", results::getCostIntensitiesOf);
 		app.get("/result/{id}/total-costs-of/{tech-flow}", results::getTotalCostsOf);
 		app.post("/result/{id}/upstream-costs-of", results::getUpstreamCostsOf);
+		app.get("/result/{id}/grouped-cost-results", results::getGroupedCostResults);
+		// endregion
+
+		// region: tag results
+		app.get("/result/{id}/tag-results-of-flow/{envi-flow}", results::getTagResultsOfFlow);
+		app.get("/result/{id}/tag-results-of-impact/{impact-category}", results::getTagResultsOfImpact);
+		app.get("/result/{id}/tag-results-of-costs", results::getTagResultsOfCosts);
 		// endregion
 
 		// Sankey graphs

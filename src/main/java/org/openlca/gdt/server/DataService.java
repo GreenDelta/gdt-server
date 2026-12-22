@@ -1,10 +1,10 @@
 package org.openlca.gdt.server;
 
 import io.javalin.http.Context;
+import org.openlca.commons.Strings;
 import org.openlca.core.database.IDatabase;
 import org.openlca.core.services.JsonDataService;
 import org.openlca.jsonld.Json;
-import org.openlca.util.Strings;
 
 class DataService {
 
@@ -43,7 +43,7 @@ class DataService {
 		if (type == null)
 			return;
 		var name = ctx.pathParam("name");
-		if (Strings.nullOrEmpty(name)) {
+		if (Strings.isBlank(name)) {
 			Http.sendBadRequest(ctx, "no name provided");
 			return;
 		}

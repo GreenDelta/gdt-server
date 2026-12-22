@@ -64,7 +64,7 @@ class _DockerBuild {
 
   dbImage() {
     print("generate Docker file");
-    var recipe = "FROM eclipse-temurin:17-jre\n"
+    var recipe = "FROM eclipse-temurin:25-jre\n"
         "COPY gdt-server.jar /app/gdt-server.jar\n"
         "COPY lib /app/lib\n"
         "COPY native /app/native\n"

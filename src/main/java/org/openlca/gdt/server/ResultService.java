@@ -193,6 +193,13 @@ class ResultService {
 		Http.respond(ctx, r);
 	}
 
+	void getGroupedFlowResultsOf(Context ctx) {
+		var id = ctx.pathParam("id");
+		var enviFlow = EnviFlowId.parse(ctx.pathParam("envi-flow"));
+		var r = service.getGroupedFlowResultsOf(id, enviFlow);
+		Http.respond(ctx, r);
+	}
+
 	// endregion
 
 	// region: impact results
@@ -312,6 +319,13 @@ class ResultService {
 		Http.respond(ctx, r);
 	}
 
+	void getGroupedImpactResultsOf(Context ctx) {
+		var id = ctx.pathParam("id");
+		var impactCategory = ctx.pathParam("impact-category");
+		var r = service.getGroupedImpactResultsOf(id, impactCategory);
+		Http.respond(ctx, r);
+	}
+
 	// endregion
 
 	// region: cost results
@@ -359,6 +373,36 @@ class ResultService {
 		var id = ctx.pathParam("id");
 		var path = upstreamPathOf(ctx);
 		var r = service.getUpstreamCostsOf(id, path);
+		Http.respond(ctx, r);
+	}
+
+	void getGroupedCostResults(Context ctx) {
+		var id = ctx.pathParam("id");
+		var r = service.getGroupedCostResults(id);
+		Http.respond(ctx, r);
+	}
+
+	// endregion
+
+	// region: tag results
+
+	void getTagResultsOfFlow(Context ctx) {
+		var id = ctx.pathParam("id");
+		var enviFlow = EnviFlowId.parse(ctx.pathParam("envi-flow"));
+		var r = service.getTagResultsOfFlow(id, enviFlow);
+		Http.respond(ctx, r);
+	}
+
+	void getTagResultsOfImpact(Context ctx) {
+		var id = ctx.pathParam("id");
+		var impactCategory = ctx.pathParam("impact-category");
+		var r = service.getTagResultsOfImpact(id, impactCategory);
+		Http.respond(ctx, r);
+	}
+
+	void getTagResultsOfCosts(Context ctx) {
+		var id = ctx.pathParam("id");
+		var r = service.getTagResultsOfCosts(id);
 		Http.respond(ctx, r);
 	}
 

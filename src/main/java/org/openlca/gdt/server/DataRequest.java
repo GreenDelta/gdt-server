@@ -1,6 +1,7 @@
 package org.openlca.gdt.server;
 
 import io.javalin.http.Context;
+import org.openlca.commons.Strings;
 import org.openlca.core.model.Actor;
 import org.openlca.core.model.Category;
 import org.openlca.core.model.Currency;
@@ -20,7 +21,6 @@ import org.openlca.core.model.RootEntity;
 import org.openlca.core.model.SocialIndicator;
 import org.openlca.core.model.Source;
 import org.openlca.core.model.UnitGroup;
-import org.openlca.util.Strings;
 
 class DataRequest {
 
@@ -41,7 +41,7 @@ class DataRequest {
 	 */
 	static String resolveId(Context ctx) {
 		var id = ctx.pathParam("id");
-		if (Strings.nullOrEmpty(id)) {
+		if (Strings.isBlank(id)) {
 			Http.sendBadRequest(ctx, "no ID provided");
 			return null;
 		}
@@ -56,7 +56,7 @@ class DataRequest {
 	@SuppressWarnings("unchecked")
 	static <T extends RootEntity> Class<T> resolveType(Context ctx) {
 		var path = ctx.pathParam("type-path");
-		if (Strings.nullOrEmpty(path)) {
+		if (Strings.isBlank(path)) {
 			Http.sendBadRequest(ctx, "No model path provided");
 			return null;
 		}
